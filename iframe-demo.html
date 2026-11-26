@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      body { margin: 0; height: 100vh; display: grid; place-items: center; font: 14px/1.6 system-ui, sans-serif; background: #f6f8fb; color: #334155; }
+      .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px 22px; text-align: center; }
+      b { color: #2563eb; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <p>我是 iframe 演示页</p>
+      <p>收到主应用消息：<b id="msg">（无）</b>，共 <b id="n">0</b> 次</p>
+    </div>
+    <script>
+      let times = 0
+      window.addEventListener('message', function (e) {
+        const data = e.data || {}
+        if (data.type !== 'tab:ping') return
+        times += 1
+        document.getElementById('msg').textContent = 'tab:ping'
+        document.getElementById('n').textContent = String(times)
+        e.source && e.source.postMessage({ from: 'iframe', text: 'pong ' + times }, '*')
+      })
+    </script>
+  </body>
+</html>
